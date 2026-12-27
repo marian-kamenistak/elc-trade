@@ -30,9 +30,9 @@ const eur = (n: number) => `€${n.toLocaleString("en-US")}`;
 /** Readable names for the one-off ids that count toward the combo (job-listing and
  *  newsletter-classified never do), so the hint can name what to add. */
 const COMBO_ITEM_NAMES: Record<string, string> = {
-	"meetup-hosted": "a hosted meetup",
+	"meetup-hosted": "a Meetup at your office",
 	"speaker-development": "the speaker programme",
-	"conference-main-stage": "a conference main-stage talk",
+	"conference-main-stage": "main-stage speaker preparation",
 	"newsletter-dedicated": "a dedicated newsletter",
 	dinner: "a decision-maker dinner",
 	"podcast-episode": "a podcast episode",

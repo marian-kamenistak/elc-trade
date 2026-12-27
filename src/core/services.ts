@@ -105,14 +105,14 @@ export const SERVICES: ServiceDefinition[] = [
 		id: "buy_reach",
 		title: "Buy reach in the ELC community",
 		description:
-			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's nine published one-off reach items — an ELC meetup, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), a conference main-stage talk, dedicated newsletter, a newsletter classified (30 words and a link, tools and events only, never jobs), decision-maker dinner, podcast episode, community survey, job listing — applies the published combo discount, and returns a decision-ready quote a human can sign.",
+			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's nine published one-off reach items — a Meetup at your office, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), main-stage speaker preparation, dedicated newsletter, a newsletter classified (30 words and a link, tools and events only, never jobs), decision-maker dinner, podcast episode, community survey, job listing — applies the published combo discount, and returns a decision-ready quote a human can sign.",
 		tags: ["reach", "partnership", "pricing", "marketing"],
 		examples: [
 			"We want to reach engineering leaders in Prague. What can we buy and what does it cost?",
 			"Quote us a dedicated newsletter plus a podcast episode.",
 		],
 		kind: "access",
-		price: { model: "quote", fromEur: 500 },
+		price: { model: "quote", fromEur: 290 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
@@ -417,7 +417,7 @@ export const SERVICES: ServiceDefinition[] = [
 		examples: ["We're hiring a VP of Engineering in Prague. Can we post it to your community?"],
 		kind: "access",
 		// catalog.yaml oneoffs: job-listing 500 EUR, "Live in 2 days".
-		price: { model: "quote", fromEur: 500 },
+		price: { model: "quote", fromEur: 290 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
@@ -440,7 +440,7 @@ export const SERVICES: ServiceDefinition[] = [
 		tags: ["introductions", "network", "community"],
 		examples: ["We'd like to talk to CTOs of Series-B companies in Prague about our product."],
 		kind: "access",
-		price: { model: "quote", fromEur: 500 },
+		price: { model: "quote", fromEur: 290 },
 		// Not merely human_review: nothing happens at all without a third party's consent.
 		fulfilment: "consent_required",
 		site: "elc",
@@ -466,7 +466,7 @@ export const SERVICES: ServiceDefinition[] = [
 		examples: ["Could you post about our engineering blog to your LinkedIn audience?"],
 		kind: "access",
 		// catalog.yaml oneoffs: linkedin-post 500 EUR, "1 week" lead time.
-		price: { model: "quote", fromEur: 500 },
+		price: { model: "quote", fromEur: 290 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
