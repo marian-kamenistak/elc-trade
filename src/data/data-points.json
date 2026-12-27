@@ -20,9 +20,9 @@
 		},
 		"elc_community.derived_segments": {
 			"label": "Community segment splits (percent of members)",
-			"value": "Manager+ and Leadership: 69; Senior/Staff IC: 21",
-			"display": "69% Manager+ · 21% Senior/Staff IC",
-			"verified": "2026-08-03"
+			"value": "Manager+: 61; Tech leads and ICs: 39",
+			"display": "61% Manager+ · 39% tech leads and ICs",
+			"verified": "2026-12-21"
 		},
 		"elc_community.founded": {
 			"label": "Year founded",
@@ -68,15 +68,15 @@
 		},
 		"elc_community.members": {
 			"label": "ELC community members",
-			"value": 3700,
-			"display": "3,700+",
-			"verified": "2026-11-19"
+			"value": 4000,
+			"display": "4,000+",
+			"verified": "2026-12-21"
 		},
 		"elc_community.members_live": {
 			"label": "Exact live member count, as rendered on engineeringleaders.io",
-			"value": 3710,
-			"display": "3,710 members in November 2026",
-			"verified": "2026-11-19"
+			"value": 3902,
+			"display": "3,902 members in December 2026",
+			"verified": "2026-12-01"
 		},
 		"elc_community.newsletter_open_rate": {
 			"label": "Newsletter open rate",
