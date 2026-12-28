@@ -27,8 +27,8 @@ export interface OneOffQuotePayload {
 
 const eur = (n: number) => `€${n.toLocaleString("en-US")}`;
 
-/** Readable names for the one-off ids that count toward the combo (job-listing and
- *  newsletter-classified never do), so the hint can name what to add. */
+/** Readable names for the one-off ids that count toward the combo (job-listing
+ *  never does), so the hint can name what to add. */
 const COMBO_ITEM_NAMES: Record<string, string> = {
 	"meetup-hosted": "a Meetup at your office",
 	"speaker-development": "the speaker programme",

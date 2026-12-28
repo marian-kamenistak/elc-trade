@@ -17,18 +17,17 @@ import { z } from "zod";
 import type { ServiceDefinition } from "./types";
 
 /**
- * The nine one-off reach items, ids verified against catalog.yaml on 2026-10-25 (the newsletter
- * section and meetup presence items left /reach that day; newsletter-classified joined).
+ * The eight one-off reach items, ids verified against catalog.yaml on 2026-12-28 (newsletter-classified
+ * left /reach that day).
  * Prices live in the catalog, NOT here — this is the allowlist of what an agent may put
  * in a cart, so a typo'd id fails loudly instead of quoting a price that does not exist.
- * `job-listing` and `newsletter-classified` are excluded from combo discounts by catalog policy.
+ * `job-listing` is excluded from combo discounts by catalog policy.
  */
 export const ONEOFF_IDS = [
 	"meetup-hosted",
 	"speaker-development",
 	"conference-main-stage",
 	"newsletter-dedicated",
-	"newsletter-classified",
 	"dinner",
 	"podcast-episode",
 	"survey",
@@ -105,14 +104,14 @@ export const SERVICES: ServiceDefinition[] = [
 		id: "buy_reach",
 		title: "Buy reach in the ELC community",
 		description:
-			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's nine published one-off reach items — a Meetup at your office, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), main-stage speaker preparation, dedicated newsletter, a newsletter classified (30 words and a link, tools and events only, never jobs), decision-maker dinner, podcast episode, community survey, job listing — applies the published combo discount, and returns a decision-ready quote a human can sign.",
+			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's eight published one-off reach items — a Meetup at your office, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), main-stage speaker preparation, dedicated newsletter, decision-maker dinner, podcast episode, community survey, job listing — applies the published combo discount, and returns a decision-ready quote a human can sign.",
 		tags: ["reach", "partnership", "pricing", "marketing"],
 		examples: [
 			"We want to reach engineering leaders in Prague. What can we buy and what does it cost?",
 			"Quote us a dedicated newsletter plus a podcast episode.",
 		],
 		kind: "access",
-		price: { model: "quote", fromEur: 290 },
+		price: { model: "quote", fromEur: 500 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
@@ -125,7 +124,7 @@ export const SERVICES: ServiceDefinition[] = [
 			oneoff_ids: z
 				.array(z.enum(ONEOFF_IDS))
 				.min(1)
-				.describe("Which one-off reach items to quote. One or more of: meetup-hosted, speaker-development, conference-main-stage, newsletter-dedicated, newsletter-classified, dinner, podcast-episode, survey, job-listing. Combo discount applies automatically."),
+				.describe("Which one-off reach items to quote. One or more of: meetup-hosted, speaker-development, conference-main-stage, newsletter-dedicated, dinner, podcast-episode, survey, job-listing. Combo discount applies automatically."),
 			// 2026-10-20: speaker-development is a ladder. Forwarded to quote_reach_combo as-is;
 			// omit it for the full programme at the bundle price. Stage is always included.
 			speaker_rungs: z
@@ -417,7 +416,7 @@ export const SERVICES: ServiceDefinition[] = [
 		examples: ["We're hiring a VP of Engineering in Prague. Can we post it to your community?"],
 		kind: "access",
 		// catalog.yaml oneoffs: job-listing 500 EUR, "Live in 2 days".
-		price: { model: "quote", fromEur: 290 },
+		price: { model: "quote", fromEur: 500 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
@@ -440,7 +439,7 @@ export const SERVICES: ServiceDefinition[] = [
 		tags: ["introductions", "network", "community"],
 		examples: ["We'd like to talk to CTOs of Series-B companies in Prague about our product."],
 		kind: "access",
-		price: { model: "quote", fromEur: 290 },
+		price: { model: "quote", fromEur: 500 },
 		// Not merely human_review: nothing happens at all without a third party's consent.
 		fulfilment: "consent_required",
 		site: "elc",
@@ -466,7 +465,7 @@ export const SERVICES: ServiceDefinition[] = [
 		examples: ["Could you post about our engineering blog to your LinkedIn audience?"],
 		kind: "access",
 		// catalog.yaml oneoffs: linkedin-post 500 EUR, "1 week" lead time.
-		price: { model: "quote", fromEur: 290 },
+		price: { model: "quote", fromEur: 500 },
 		fulfilment: "human_review",
 		site: "elc",
 		sourcePath: "/reach/",
