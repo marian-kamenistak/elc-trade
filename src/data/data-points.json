@@ -68,15 +68,15 @@
 		},
 		"elc_community.members": {
 			"label": "ELC community members",
-			"value": 4000,
-			"display": "4,000+",
-			"verified": "2026-12-21"
+			"value": 3979,
+			"display": "3,979",
+			"verified": "2026-12-29"
 		},
 		"elc_community.members_live": {
 			"label": "Exact live member count, as rendered on engineeringleaders.io",
-			"value": 3902,
-			"display": "3,902 members in December 2026",
-			"verified": "2026-12-01"
+			"value": 3979,
+			"display": "3,979 members in December 2026",
+			"verified": "2026-12-29"
 		},
 		"elc_community.newsletter_open_rate": {
 			"label": "Newsletter open rate",
