@@ -20,9 +20,9 @@ describe("the advertising contract", () => {
 
 describe("withheld services", () => {
 	it("answers with the reason rather than an error", async () => {
-		const r = await dispatch("post_job", {});
+		const r = await dispatch("request_intro", {});
 		expect(r.verdict).toBe("Not available yet");
-		expect(r.report).toContain("job board");
+		expect(r.report).toContain("introduction");
 		expect(r.data!.withheld).toBe(true);
 	});
 
@@ -32,7 +32,7 @@ describe("withheld services", () => {
 	});
 
 	it("is not reachable through the advertised list", () => {
-		expect(LIVE_SERVICES.map((s) => s.id)).not.toContain("post_job");
+		expect(LIVE_SERVICES.map((s) => s.id)).not.toContain("request_intro");
 	});
 });
 

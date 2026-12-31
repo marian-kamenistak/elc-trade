@@ -51,7 +51,7 @@ import {
 /**
  * Every live service is a read-only lookup or calculation over first-party ELC data:
  * nothing mutates, nothing calls a third party, same input -> same output. The services
- * that WOULD mutate something (post_job, request_intro, post_li_post) are withheld, which
+ * that WOULD mutate something (request_intro, post_li_post) are withheld, which
  * is why this annotation holds for the whole advertised surface today. Revisit when the
  * first mutating service ships.
  */

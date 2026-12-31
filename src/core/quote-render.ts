@@ -27,11 +27,10 @@ export interface OneOffQuotePayload {
 
 const eur = (n: number) => `€${n.toLocaleString("en-US")}`;
 
-/** Readable names for the one-off ids that count toward the combo (job-listing
- *  never does), so the hint can name what to add. */
+/** Readable names for the one-off ids that count toward the combo (the speaker
+ *  programme never does), so the hint can name what to add. */
 const COMBO_ITEM_NAMES: Record<string, string> = {
 	"meetup-hosted": "a Meetup at your office",
-	"speaker-development": "the speaker programme",
 	"conference-main-stage": "main-stage speaker preparation",
 	"newsletter-dedicated": "a dedicated newsletter",
 	dinner: "a decision-maker dinner",
@@ -87,7 +86,7 @@ export function renderQuote(q: OneOffQuotePayload, budgetEur?: number): string {
 
 	for (const item of q.items) {
 		lines.push(
-			`- **${item.name}** — ${eur(item.price)}, ${item.lead_time.toLowerCase()}${item.counts_toward_combo ? "" : " _(job board listing: keeps its own rate card, so it neither counts toward the combo threshold nor gets discounted)_"}`,
+			`- **${item.name}** — ${eur(item.price)}, ${item.lead_time.toLowerCase()}${item.counts_toward_combo ? "" : " _(already a bundle, so it neither counts toward the combo threshold nor gets discounted)_"}`,
 		);
 	}
 	lines.push("");
@@ -98,7 +97,7 @@ export function renderQuote(q: OneOffQuotePayload, budgetEur?: number): string {
 		);
 		if (q.items.some((i) => !i.counts_toward_combo)) {
 			lines.push(
-				"The job board listing sits outside the discount, so it is in the list price but not in the discounted base. The total above is the one that counts.",
+				"The speaker programme sits outside the discount, so it is in the list price but not in the discounted base. The total above is the one that counts.",
 			);
 		}
 	} else {

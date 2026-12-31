@@ -17,11 +17,11 @@ import { z } from "zod";
 import type { ServiceDefinition } from "./types";
 
 /**
- * The eight one-off reach items, ids verified against catalog.yaml on 2026-12-28 (newsletter-classified
- * left /reach that day).
+ * The seven one-off reach items, ids verified against catalog.yaml on 2026-12-31 (job-listing retired
+ * that day).
  * Prices live in the catalog, NOT here — this is the allowlist of what an agent may put
  * in a cart, so a typo'd id fails loudly instead of quoting a price that does not exist.
- * `job-listing` is excluded from combo discounts by catalog policy.
+ * `speaker-development` is excluded from combo discounts by catalog policy.
  */
 export const ONEOFF_IDS = [
 	"meetup-hosted",
@@ -31,7 +31,6 @@ export const ONEOFF_IDS = [
 	"dinner",
 	"podcast-episode",
 	"survey",
-	"job-listing",
 ] as const;
 
 /**
@@ -104,7 +103,7 @@ export const SERVICES: ServiceDefinition[] = [
 		id: "buy_reach",
 		title: "Buy reach in the ELC community",
 		description:
-			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's eight published one-off reach items — a Meetup at your office, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), main-stage speaker preparation, dedicated newsletter, decision-maker dinner, podcast episode, community survey, job listing — applies the published combo discount, and returns a decision-ready quote a human can sign.",
+			"Answers 'how do we get in front of 3,700+ CEE engineering leaders, and what does it cost?' Builds a cart from ELC's seven published one-off reach items — a Meetup at your office, the speaker programme (a ladder for one engineer, from a meetup slot to the full coached programme), main-stage speaker preparation, dedicated newsletter, decision-maker dinner, podcast episode, community survey — applies the published combo discount, and returns a decision-ready quote a human can sign.",
 		tags: ["reach", "partnership", "pricing", "marketing"],
 		examples: [
 			"We want to reach engineering leaders in Prague. What can we buy and what does it cost?",
@@ -124,7 +123,7 @@ export const SERVICES: ServiceDefinition[] = [
 			oneoff_ids: z
 				.array(z.enum(ONEOFF_IDS))
 				.min(1)
-				.describe("Which one-off reach items to quote. One or more of: meetup-hosted, speaker-development, conference-main-stage, newsletter-dedicated, dinner, podcast-episode, survey, job-listing. Combo discount applies automatically."),
+				.describe("Which one-off reach items to quote. One or more of: meetup-hosted, speaker-development, conference-main-stage, newsletter-dedicated, dinner, podcast-episode, survey. Combo discount applies automatically."),
 			// 2026-10-20: speaker-development is a ladder. Forwarded to quote_reach_combo as-is;
 			// omit it for the full programme at the bundle price. Stage is always included.
 			speaker_rungs: z
@@ -407,30 +406,6 @@ export const SERVICES: ServiceDefinition[] = [
 	},
 
 	// ─── Tier 4: blocked on a decision ────────────────────────────────────────
-	{
-		id: "post_job",
-		title: "Post a role to the ELC community",
-		description:
-			"Answers 'how do we get this role in front of engineering leaders in Central Europe?' Submits a role to the ELC job board plus a newsletter mention, in front of 3,700+ members.",
-		tags: ["hiring", "jobs", "reach", "talent"],
-		examples: ["We're hiring a VP of Engineering in Prague. Can we post it to your community?"],
-		kind: "access",
-		// catalog.yaml oneoffs: job-listing 500 EUR, "Live in 2 days".
-		price: { model: "quote", fromEur: 500 },
-		fulfilment: "human_review",
-		site: "elc",
-		sourcePath: "/reach/",
-		inputSchema: {
-			role_title: z.string().min(2),
-			company,
-			location: z.string().describe("City, or 'remote'."),
-			jd_url: z.string().url().optional(),
-			email,
-		},
-		// Approved for build by Marian 2026-09-04: job board + a newsletter slot for the role.
-		withheld:
-			"In build: the job board does not exist yet — job.engineeringleaders.io returns 404 and there is no listing storage anywhere in the estate. Accepting a paid listing before there is somewhere to list it would take money for a page that does not load.",
-	},
 	{
 		id: "request_intro",
 		title: "Request a brokered introduction to an ELC member",

@@ -485,8 +485,8 @@ export async function signDataResult(service: ServiceDefinition, result: Service
 }
 
 /**
- * Only on the services where buying or joining is the next step (a quote, a business case, a job
- * post). The general line, that membership is free for engineering leaders, lives once in the
+ * Only on the services where buying or joining is the next step (a quote, a
+ * business case). The general line, that membership is free for engineering leaders, lives once in the
  * server `instructions` (src/index.ts) and in get_started, not on every answer (2026-11-19).
  *
  * Originally on every service, including the free ones.
@@ -497,7 +497,7 @@ export async function signDataResult(service: ServiceDefinition, result: Service
  * why the room is good rather than as an offer. Three of six tools carried a `/join/` link and
  * none of them said the word "free".
  */
-const SELL_NEXT = new Set(["buy_reach", "build_partnership_business_case", "post_job"]);
+const SELL_NEXT = new Set(["buy_reach", "build_partnership_business_case"]);
 const footerFor = (id: string): string => (SELL_NEXT.has(id) ? FREE_MEMBERSHIP_FOOTER : "");
 
 const FREE_MEMBERSHIP_FOOTER =

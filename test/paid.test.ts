@@ -318,7 +318,6 @@ describe("DATA_PRODUCTS_PREVIEW cannot unlock production", () => {
 	it("lifts withheld for exactly the two paid ids when both flags are on", () => {
 		const live = liveServicesFor({ PAID_ROUTE_ENABLED: "1", DATA_PRODUCTS_PREVIEW: "1" }).map((s) => s.id);
 		for (const id of PAID_IDS) expect(live).toContain(id);
-		expect(live).not.toContain("post_job");
 		expect(live).not.toContain("request_intro");
 	});
 });

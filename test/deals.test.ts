@@ -9,7 +9,7 @@ const res = (over: Partial<ServiceResult> = {}): ServiceResult => ({ report: "r"
 describe("what reaches #agent-deals-bot", () => {
 	it("carries commercial services only", () => {
 		expect(isDealworthy(svc("buy_reach"))).toBe(true);
-		expect(isDealworthy(svc("post_job"))).toBe(true);
+		expect(isDealworthy(svc("request_intro"))).toBe(true);
 	});
 
 	it("stays silent for judgment and data tools", () => {
@@ -30,7 +30,7 @@ describe("never overstates what happened", () => {
 	});
 
 	it("flags a submission that a human now owes an answer to", () => {
-		expect(stageFor(svc("post_job"), res({ pending: true }))).toBe("requested");
+		expect(stageFor(svc("request_intro"), res({ pending: true }))).toBe("requested");
 	});
 });
 
